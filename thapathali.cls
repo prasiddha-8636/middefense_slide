@@ -18,6 +18,8 @@
 \RequirePackage{amssymb}
 \RequirePackage{booktabs}
 \RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\RequirePackage{adjustbox}
 \RequirePackage{listings}
 \RequirePackage{hyperref}
 

@@ -2,111 +2,68 @@
 % RESULT
 % ============================================
 
-\begin{frame}{Result[1] (Precision-Recall Curve)}
+\begin{frame}{Result[1] (Evaluation Conditions)}
     \begin{center}
-        % Replace with your precision-recall curve figure
-        \vspace{1em}
-        \fbox{\parbox{0.8\textwidth}{\centering
-                \vspace{1.5cm}
-                \textbf{[Precision-Recall Curve]}\\
-                \vspace{0.5em}
-                Insert your precision-recall curve figure here
-                \vspace{1.5cm}
-            }}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Aspect & Setting \\
+\midrule
+Segmentation Training & Synthetic + GeoPose3K \\
+Query Images & Synthetic \\
+Query Locations & Database Viewpoints (On-Grid) \\
+Test Samples & 300 \\
+\bottomrule
+\end{tabular}
+\end{table}
     \end{center}
 \end{frame}
 
-\begin{frame}{Result[2] (ROC Curve)}
-    \begin{center}
-        % Replace with your ROC curve figure
-        \vspace{1em}
-        \fbox{\parbox{0.8\textwidth}{\centering
-                \vspace{1.5cm}
-                \textbf{[ROC Curve]}\\
-                \vspace{0.5em}
-                Insert your ROC curve figure here
-                \vspace{1.5cm}
-            }}
-    \end{center}
+\begin{frame}{Result[2] (Synthetic Query Images)}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cc}
+\includegraphics[height=0.24\textheight,keepaspectratio]{src/images/sample1.png} &
+\includegraphics[height=0.24\textheight,keepaspectratio]{src/images/sample2.png} \\[0.2em]
+
+\includegraphics[height=0.24\textheight,keepaspectratio]{src/images/sample3.png} &
+\includegraphics[height=0.24\textheight,keepaspectratio]{src/images/sample4.png}
+\end{tabular}
 \end{frame}
 
-\begin{frame}{Result[3] (Confusion Matrix)}
-    \begin{columns}[t, onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \begin{itemize}
-                \item Classification performance summary
-                \item True positives and false negatives
-                \item True negatives and false positives
-                \item Accuracy, Precision, Recall metrics
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{center}
-                % Replace with your confusion matrix figure
-                \fbox{\parbox{0.95\textwidth}{\centering
-                        \vspace{2cm}
-                        \textbf{[Confusion Matrix]}
-                        \vspace{2cm}
-                    }}
-            \end{center}
-        \end{column}
-    \end{columns}
+\begin{frame}{Result[3] (Segmentation Performance)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{src/images/plot_unet.png}
+\caption{Training and validation curves of the segmentation model.}
+\label{fig:unet_training_result}
+\end{figure}
 \end{frame}
 
-\begin{frame}{Result[4]}
-    \begin{columns}[t, onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \begin{center}
-                % Replace with your dashboard/app screenshot
-                \fbox{\parbox{0.95\textwidth}{\centering
-                        \vspace{1.5cm}
-                        \textbf{[Dashboard Screenshot]}
-                        \vspace{1.5cm}
-                    }}
-            \end{center}
-            \begin{itemize}
-                \item Dashboard for data visualization
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{center}
-                % Replace with your web app screenshot
-                \fbox{\parbox{0.95\textwidth}{\centering
-                        \vspace{1.5cm}
-                        \textbf{[Web App Screenshot]}
-                        \vspace{1.5cm}
-                    }}
-            \end{center}
-            \begin{itemize}
-                \item Homepage for web app
-            \end{itemize}
-        \end{column}
-    \end{columns}
+\begin{frame}{Result[4] (Localization Accuracy)}
+\begin{center}
+    \begin{table}[H]
+\centering
+\caption{Localization accuracy of the proposed system.}
+\label{tab:localization_accuracy_final}
+\begin{tabular}{lc}
+\toprule
+Metric & Result\\
+\midrule
+Accuracy @ 10\,m & 84.00\%\\
+Accuracy @ 100\,m & 84.00\%\\
+Accuracy @ 500\,m & 90.33\%\\
+Accuracy @ 1000\,m & 94.67\%\\
+Median error & 0.0\,m\\
+Failed matches ($>$1000\,m) & 5.33\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{center}
 \end{frame}
 
-\begin{frame}{Result[5]}
-    \begin{columns}[t, onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \begin{center}
-                % Replace with your prototype photo
-                \fbox{\parbox{0.95\textwidth}{\centering
-                        \vspace{1.5cm}
-                        \textbf{[Prototype Photo]}
-                        \vspace{1.5cm}
-                    }}
-            \end{center}
-            Final prototype of the system
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{center}
-                % Replace with your data table screenshot
-                \fbox{\parbox{0.95\textwidth}{\centering
-                        \vspace{1.5cm}
-                        \textbf{[Data Table]}
-                        \vspace{1.5cm}
-                    }}
-            \end{center}
-            Data received from the hardware
-        \end{column}
-    \end{columns}
+\begin{frame}{Result[5] (Localization Examples)}
+\centering
+\includegraphics[width=0.90\textwidth,height=0.68\textheight,keepaspectratio]{src/images/visualize0.png}
 \end{frame}

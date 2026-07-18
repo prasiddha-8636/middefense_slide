@@ -3,127 +3,235 @@
 % ============================================
 
 \begin{frame}{Methodology - [1] (System Block Diagram)}
-    \begin{center}
-        % Replace with your system block diagram
-        \vspace{1em}
-        \fbox{\parbox{0.8\textwidth}{\centering
-                \vspace{1.5cm}
-                \textbf{[System Block Diagram]}\\
-                \vspace{0.5em}
-                Insert your system block diagram here
-                \vspace{1.5cm}
-            }}
-    \end{center}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max totalsize={0.92\textwidth}{0.60\textheight},center}
+\begin{tikzpicture}[
+>=Latex,
+node distance=13mm,
+font=\normalsize,
+block/.style={
+draw,
+rounded corners=2pt,
+minimum width=40mm,
+minimum height=9mm,
+align=center
+},
+line/.style={->,thick}
+]
+
+\node[block] (dem) {Copernicus GLO-30\\DEM};
+
+\node[block,below=of dem] (db)
+{Reference Skyline\\Database};
+
+\node[block,right=54mm of db] (dataset)
+{Synthetic Query\\Dataset};
+
+\node[block,below=of dataset]
+(train)
+{Train Skyline\\Segmentation};
+
+\node[block,below=24mm of db]
+(query)
+{Query Image};
+
+\node[block,below=of query]
+(segment)
+{Skyline\\Segmentation};
+
+\node[block,below=of segment]
+(extract)
+{Skyline\\Extraction};
+
+\node[block,below=of extract]
+(match)
+{Skyline\\Matching};
+
+\node[block,below=of match]
+(location)
+{Estimated\\Location};
+
+\draw[line] (dem)--(db);
+\draw[line] (dem)-| (dataset);
+\draw[line] (dataset)--(train);
+\draw[line] (query)--(segment);
+\draw[line] (segment)--(extract);
+\draw[line] (extract)--(match);
+\draw[line] (match)--(location);
+
+% Route cross-branch links outside nodes with clear source/target anchors.
+\coordinate (to_match) at ($(match.east)+(12mm,0)$);
+\draw[line] (db.east) -| (to_match) -- (match.east);
+
+\coordinate (to_segment) at ($(segment.east)+(12mm,0)$);
+\draw[line] (train.south) |- (to_segment) -- (segment.east);
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Overall workflow of the proposed skyline-based localization system.}
+\label{fig:system_pipeline}
+\end{figure}
 \end{frame}
 
-\begin{frame}{Methodology - [2] (Working Principle)}
-    \begin{itemize}
-        \item Working principle point 1: How the core system operates
-        \item Working principle point 2: Sensor/data coordination
-        \item Working principle point 3: Data capture mechanism
-        \item Working principle point 4: Storage approach
-        \item Working principle point 5: Data transmission and analysis
-    \end{itemize}
+\begin{frame}{Methodology - [2] (Reference Skyline Database)}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max totalsize={0.92\textwidth}{0.60\textheight},center}
+\begin{tikzpicture}[
+>=Latex,
+node distance=11mm,
+font=\normalsize,
+block/.style={
+draw,
+rounded corners=2pt,
+minimum width=40mm,
+minimum height=9mm,
+align=center
+},
+line/.style={->,thick}
+]
+
+\node[block] (dem){Copernicus GLO-30\\DEM};
+
+\node[block,below=of dem](viewpoints){Generate\\Viewpoints};
+
+\node[block,below=of viewpoints](skyline){Generate\\Skyline Profiles};
+
+\node[block,below=of skyline](filter){Filter Invalid\\Profiles};
+
+\node[block,below=of filter](database){Reference Skyline\\Database};
+
+\draw[line](dem)--(viewpoints);
+\draw[line](viewpoints)--(skyline);
+\draw[line](skyline)--(filter);
+\draw[line](filter)--(database);
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Reference skyline database generation process.}
+\label{fig:database_generation}
+\end{figure}
 \end{frame}
 
-\begin{frame}{Methodology - [3] (Operational Workflow)}
-    \begin{itemize}
-        \item Workflow step 1: Signal preprocessing and filtering
-        \item Workflow step 2: Noise/artifact handling
-        \item Workflow step 3: Feature extraction from processed data
-        \item Workflow step 4: Classification or decision-making
-        \item Workflow step 5: Aggregation and final output
-    \end{itemize}
+\begin{frame}{Methodology - [3] (Synthetic Dataset Generation)}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max totalsize={0.92\textwidth}{0.60\textheight},center}
+\begin{tikzpicture}[
+>=Latex,
+node distance=11mm,
+font=\normalsize,
+block/.style={
+draw,
+rounded corners=2pt,
+minimum width=40mm,
+minimum height=9mm,
+align=center
+},
+line/.style={->,thick}
+]
+
+\node[block] (dem){Copernicus GLO-30\\DEM};
+
+\node[block,right=40mm of dem](texture){Satellite\\Texture};
+
+\node[block,below=18mm of dem](render){Synthetic Scene\\Render};
+
+\node[block,below=of render](image){RGB\\Image};
+
+\node[block,right=40mm of image](mask){Binary\\Sky Mask};
+
+\node[block,below=18mm of image](dataset){Synthetic\\Dataset};
+
+\draw[line](dem)--(render);
+\draw[line](texture)--(render);
+\draw[line](render)--(image);
+\draw[line](render)--(mask);
+\draw[line](image)--(dataset);
+\draw[line](mask)--(dataset);
+
+\end{tikzpicture}
+\end{adjustbox}
+\end{figure}
 \end{frame}
 
-\begin{frame}{Methodology - [4] (Flow Of Proposed System)}
-    \begin{center}
-        % Replace with your system flowchart
-        \vspace{1em}
-        \fbox{\parbox{0.8\textwidth}{\centering
-                \vspace{1.5cm}
-                \textbf{[System Flowchart]}\\
-                \vspace{0.5em}
-                Insert your proposed system flowchart here
-                \vspace{1.5cm}
-            }}
-    \end{center}
+\begin{frame}{Methodology - [4] (Skyline Segmentation)}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max totalsize={0.92\textwidth}{0.60\textheight},center}
+\begin{tikzpicture}[
+>=Latex,
+node distance=11mm,
+font=\normalsize,
+block/.style={
+draw,
+rounded corners=2pt,
+minimum width=36mm,
+minimum height=9mm,
+align=center
+},
+line/.style={->,thick}
+]
+
+\node[block](image){Input\\Image};
+
+\node[block,below=of image](unet){U-Net\\Prediction};
+
+\node[block,below=of unet](component){Connected\\Components};
+
+\node[block,below=of component](edge){Canny Edge\\Refinement};
+
+\node[block,below=of edge](mask){Final\\Sky Mask};
+
+\draw[line](image)--(unet);
+\draw[line](unet)--(component);
+\draw[line](component)--(edge);
+\draw[line](edge)--(mask);
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Skyline segmentation process.}
+\label{fig:segmentation_pipeline}
+\end{figure}
 \end{frame}
 
-\begin{frame}{Methodology - [5] (Hardware Requirement)}
-    \begin{itemize}
-        \item Hardware component 1 (e.g. Microcontroller)
-        \item Hardware component 2 (e.g. Sensor module)
-        \item Hardware component 3 (e.g. Motion sensor)
-        \item Hardware component 4 (e.g. Battery)
-        \item Hardware component 5 (e.g. Power converter)
-    \end{itemize}
-\end{frame}
+\begin{frame}{Methodology - [5] (Skyline Matching)}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max totalsize={0.92\textwidth}{0.60\textheight},center}
+\begin{tikzpicture}[
+>=Latex,
+node distance=11mm,
+font=\normalsize,
+block/.style={
+draw,
+rounded corners=2pt,
+minimum width=38mm,
+minimum height=9mm,
+align=center
+},
+line/.style={->,thick}
+]
 
-\begin{frame}{Methodology - [6] (Software Requirement)}
-    \begin{itemize}
-        \item Software tool 1 (e.g. IDE)
-        \item Software tool 2 (e.g. Programming language)
-        \item Software tool 3 (e.g. Web framework)
-        \item Software tool 4 (e.g. ML library)
-        \item Software tool 5 (e.g. Version control)
-        \item Software tool 6 (e.g. Simulation tool)
-    \end{itemize}
-\end{frame}
+\node[block](mask){Binary\\Sky Mask};
 
-\begin{frame}{Methodology - [7] (Machine Learning Architecture)}
-    \begin{itemize}
-        \item Description of the ML technique used
-        \item Training approach and data splitting strategy
-        \item How prediction/classification is performed
-        \item Measures to prevent overfitting and improve generalization
-    \end{itemize}
-\end{frame}
+\node[block,below=of mask](detect){Detect\\Skyline};
 
-\begin{frame}{Methodology - [8] (Algorithm Architecture)}
-    \begin{center}
-        % Replace with your algorithm architecture diagram
-        \vspace{1em}
-        \fbox{\parbox{0.8\textwidth}{\centering
-                \vspace{1.5cm}
-                \textbf{[Algorithm Architecture Diagram]}\\
-                \vspace{0.5em}
-                Insert your algorithm architecture diagram here
-                \vspace{1.5cm}
-            }}
-    \end{center}
-\end{frame}
+\node[block,below=of detect](convert){Convert to\\Elev. Angles};
 
-\begin{frame}{Methodology - [9] (Dataset Preparation)}
-    \begin{itemize}
-        \item Data source and collection method
-        \item Key variables and measurements
-        \item Labeling and annotation approach
-        \item Feature extraction from raw data
-        \item Train/validation/test split strategy
-    \end{itemize}
-\end{frame}
+\node[block,below=of convert](validate){Validate\\Profile};
 
-\begin{frame}{Methodology - [10] (Snapshot of Dataset)}
-    \begin{center}
-        % Replace with your dataset snapshot (table or screenshot)
-        \vspace{1em}
-        \fbox{\parbox{0.8\textwidth}{\centering
-                \vspace{1.5cm}
-                \textbf{[Dataset Snapshot]}\\
-                \vspace{0.5em}
-                Insert a sample table or screenshot of your dataset here
-                \vspace{1.5cm}
-            }}
-    \end{center}
-\end{frame}
+\node[block,below=of validate](profile){Skyline\\Profile};
 
-\begin{frame}{Methodology - [11] (Model Training)}
-    \begin{itemize}
-        \item Model/classifier training details
-        \item Class balancing or weighting strategy
-        \item Hyperparameter tuning and optimization metric
-        \item Evaluation on held-out test set
-        \item Model serialization and deployment approach
-    \end{itemize}
+\draw[line](mask)--(detect);
+\draw[line](detect)--(convert);
+\draw[line](convert)--(validate);
+\draw[line](validate)--(profile);
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Skyline extraction process.}
+\label{fig:skyline_extraction_pipeline}
+\end{figure}
 \end{frame}
